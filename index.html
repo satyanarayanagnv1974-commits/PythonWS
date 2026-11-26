@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f7f7f7;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .form-row {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: inline-block;
+            width: 120px;
+        }
+
+        input {
+            padding: 7px;
+            width: 220px;
+            max-width: 90%;
+            box-sizing: border-box;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 13px;
+            display: block;
+            margin-top: 3px;
+            margin-left: 125px;
+        }
+
+        .invalid {
+            border: 1px solid red;
+        }
+
+        button {
+            margin: 5px;
+            padding: 9px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        #saveBtn { background: #28a745; color: white; }
+        #updateBtn { background: #007bff; color: white; }
+        #deleteBtn { background: #dc3545; color: white; }
+        #resetBtn { background: #6c757d; color: white; }
+
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background: #e9ecef;
+        }
+
+        tbody tr:hover {
+            background: #e6f2ff;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        #status {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Employee Management System</h2>
+
+<form id="employeeform" novalidate>
+
+    <div class="form-row">
+        <label for="emp_id">Employee ID:</label>
+        <input type="text" id="emp_id" name="emp_id">
+        <span id="empid-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+        <span id="name-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="department">Department:</label>
+        <input type="text" id="department" name="department">
+        <span id="department-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title">
+        <span id="title-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="hire_date">Hire Date:</label>
+        <input type="date" id="hire_date" name="hire_date">
+        <span id="date-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="salary">Salary:</label>
+        <input type="number" id="salary" name="salary"
+               min="0" step="0.01">
+        <span id="salary-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location">
+        <span id="location-error" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label for="manager_id">Manager ID:</label>
+        <input type="text" id="manager_id" name="manager_id">
+        <span id="manager-error" class="error-message"></span>
+    </div>
+
+    <button type="submit">Fetch All Employees</button>
+    <button type="button" id="saveBtn">Save</button>
+    <button type="button" id="updateBtn">Update</button>
+    <button type="button" id="deleteBtn">Delete</button>
+    <button type="button" id="resetBtn">Clear</button>
+
+</form>
+
+<div id="status"></div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Title</th>
+                <th>Hire Date</th>
+                <th>Salary</th>
+                <th>Location</th>
+                <th>Manager ID</th>
+            </tr>
+        </thead>
+        <tbody id="employeeTableBody"></tbody>
+    </table>
+</div>
+
+<script>
+const API = "http://localhost:8000/employees";
+
+const form = document.getElementById("employeeform");
+const tbody = document.getElementById("employeeTableBody");
+const statusBox = document.getElementById("status");
+
+const fields = [
+    "emp_id", "name", "department", "title",
+    "hire_date", "salary", "location", "manager_id"
+];
+
+const errorIds = {
+    emp_id: "empid-error",
+    name: "name-error",
+    department: "department-error",
+    title: "title-error",
+    hire_date: "date-error",
+    salary: "salary-error",
+    location: "location-error",
+    manager_id: "manager-error"
+};
+
+// Show status message
+function showStatus(message, isError = false) {
+    statusBox.textContent = message;
+    statusBox.style.color = isError ? "red" : "green";
+}
+
+// Clear validation messages
+function clearErrors() {
+    fields.forEach(id => {
+        document.getElementById(id).classList.remove("invalid");
+        document.getElementById(errorIds[id]).textContent = "";
+    });
+}
+
+// Validate fields
+function validateForm() {
+    clearErrors();
+    let valid = true;
+
+    const empId = document.getElementById("emp_id").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const department = document.getElementById("department").value.trim();
+    const salary = document.getElementById("salary").value;
+
+    function setError(id, message) {
+        document.getElementById(id).classList.add("invalid");
+        document.getElementById(errorIds[id]).textContent = message;
+        valid = false;
+    }
+
+    if (!empId) {
+        setError("emp_id", "Employee ID is required.");
+    }
+
+    if (!name) {
+        setError("name", "Name is required.");
+    }
+
+    if (!department) {
+        setError("department", "Department is required.");
+    }
+
+    if (salary !== "" && (!Number.isFinite(Number(salary)) || Number(salary) < 0)) {
+        setError("salary", "Salary must be a non-negative number.");
+    }
+
+    return valid;
+}
+
+// Get form data
+function getEmployeeData() {
+    const salaryValue = document.getElementById("salary").value;
+
+    return {
+        employee_id: document.getElementById("emp_id").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        department: document.getElementById("department").value.trim(),
+        title: document.getElementById("title").value.trim() || null,
+        hire_date: document.getElementById("hire_date").value || null,
+        salary: salaryValue === "" ? null : Number(salaryValue),
+        location: document.getElementById("location").value.trim() || null,
+        manager_id: document.getElementById("manager_id").value.trim() || null
+    };
+}
+
+// API request helper
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, options);
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.detail || "Request failed");
+    }
+
+    return data;
+}
+
+// Load all employees
+async function loadEmployees() {
+    try {
+        const employees = await apiRequest(API);
+
+        tbody.replaceChildren();
+
+        employees.forEach(emp => {
+            const tr = document.createElement("tr");
+
+            fields.forEach(field => {
+                const td = document.createElement("td");
+
+                const keyMap = {
+                    emp_id: "employee_id",
+                    name: "name",
+                    department: "department",
+                    title: "title",
+                    hire_date: "hire_date",
+                    salary: "salary",
+                    location: "location",
+                    manager_id: "manager_id"
+                };
+
+                const value = emp[keyMap[field]] ?? "";
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            // Click a row to populate the form
+            tr.addEventListener("click", () => {
+                document.getElementById("emp_id").value = emp.employee_id;
+                document.getElementById("name").value = emp.name;
+                document.getElementById("department").value = emp.department;
+                document.getElementById("title").value = emp.title ?? "";
+                document.getElementById("hire_date").value = emp.hire_date ?? "";
+                document.getElementById("salary").value = emp.salary ?? "";
+                document.getElementById("location").value = emp.location ?? "";
+                document.getElementById("manager_id").value = emp.manager_id ?? "";
+
+                clearErrors();
+                showStatus("Employee selected. You can update or delete.");
+            });
+
+            tbody.appendChild(tr);
+        });
+
+        showStatus("Employees loaded successfully.");
+    } catch (error) {
+        showStatus(error.message, true);
+    }
+}
+
+// Fetch All button
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    await loadEmployees();
+});
+
+// Save employee
+document.getElementById("saveBtn").addEventListener("click", async () => {
+    if (!validateForm()) return;
+
+    try {
+        const emp = getEmployeeData();
+
+        const result = await apiRequest(API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(emp)
+        });
+
+        showStatus(result.message);
+        form.reset();
+        clearErrors();
+        await loadEmployees();
+    } catch (error) {
+        showStatus(error.message, true);
+    }
+});
+
+// Update employee
+document.getElementById("updateBtn").addEventListener("click", async () => {
+    if (!validateForm()) return;
+
+    try {
+        const emp = getEmployeeData();
+
+        const result = await apiRequest(
+            `${API}/${encodeURIComponent(emp.employee_id)}`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(emp)
+            }
+        );
+
+        showStatus(result.message);
+        form.reset();
+        clearErrors();
+        await loadEmployees();
+    } catch (error) {
+        showStatus(error.message, true);
+    }
+});
+
+// Delete employee
+document.getElementById("deleteBtn").addEventListener("click", async () => {
+    const empId = document.getElementById("emp_id").value.trim();
+
+    if (!empId) {
+        showStatus("Select an employee or enter an Employee ID.", true);
+        return;
+    }
+
+    if (!confirm(`Are you sure you want to delete employee ${empId}?`)) {
+        return;
+    }
+
+    try {
+        const result = await apiRequest(
+            `${API}/${encodeURIComponent(empId)}`,
+            { method: "DELETE" }
+        );
+
+        showStatus(result.message);
+        form.reset();
+        clearErrors();
+        await loadEmployees();
+    } catch (error) {
+        showStatus(error.message, true);
+    }
+});
+
+// Clear form
+document.getElementById("resetBtn").addEventListener("click", () => {
+    form.reset();
+    clearErrors();
+    showStatus("Form cleared.");
+});
+
+// Automatically load employees on page load
+window.addEventListener("DOMContentLoaded", loadEmployees);
+</script>
+
+</body>
+</html>

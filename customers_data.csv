@@ -1,0 +1,11 @@
+﻿customer_id,first_name,last_name,email,phone,city,country,postal_code,signup_date,lifetime_value,marketing_opt_in
+C00000001,Yuki,Moore,yuki.moore1@example.com,+1 (729) 555-0117,Bengaluru,IN,560001,2022-06-17,1366.14,false
+C00000002,Fatima,Jackson,fatima.jackson2@example.com,+1 (896) 555-0174,Newark,US,07102,2021-01-06,986.27,true
+C00000003,Liam,Harris,liam.harris3@example.com,+1 (572) 555-0183,New York,US,10001,2019-05-03,2961.62,true
+C00000004,William,Williams,william.williams4@example.com,+1 (819) 555-0153,Boston,US,02108,2019-03-07,865.03,false
+C00000005,Karen,Singh,karen.singh5@example.com,+1 (555) 555-0103,Portland,US,04101,2019-05-04,2783.00,true
+C00000006,Elizabeth,Sharma,elizabeth.sharma6@example.com,+1 (440) 555-0173,Boston,US,02108,2024-08-22,2539.98,true
+C00000007,Barbara,Lopez,barbara.lopez7@example.com,+1 (721) 555-0168,Los Angeles,US,90012,2023-07-22,4639.20,true
+C00000008,Ethan,Moore,ethan.moore8@example.com,+1 (309) 555-0111,Dublin,IE,D02 X285,2019-02-08,1802.23,true
+C00000009,Yuki,Tanaka,yuki.tanaka9@example.com,+1 (768) 555-0193,Los Angeles,US,90012,2020-10-29,3532.93,true
+C00000010,Priya,Singh,priya.singh10@example.com,+1 (986) 555-0156,Chicago,US,60601,2025-01-07,2169.95,true

@@ -1,0 +1,25 @@
+employee_id,name,department,title,hire_date,salary,location,manager_id
+EMP-0001,Fatima Cohen,Operations,Manager,02-02-2019,155790,Madrid,EMP-0003
+EMP-0002,Chen Murphy,Support,Manager,23-05-2020,182480,Madrid,EMP-0003
+EMP-0003,Chen Tanaka,Sales,Lead,13-05-2019,154851,Madrid,EMP-0003
+EMP-0004,Chen Nguyen,Support,Coordinator,22-05-2023,80307,Mumbai,EMP-0003
+EMP-0005,Sam Tanaka,Finance,Coordinator,18-02-2023,90426,Toronto,EMP-0003
+EMP-0006,James Tanaka,Marketing,Analyst,29-03-2021,130203,Austin,EMP-0003
+EMP-0007,Chen Shah,Marketing,Coordinator,26-08-2022,159143,Mumbai,EMP-0003
+EMP-0008,Priya Diaz,Marketing,Lead,01-12-2020,111872,Austin,EMP-0003
+EMP-0009,Sofia Khan,Engineering,Director,14-09-2024,110078,Berlin,EMP-0003
+EMP-0010,Luca Shah,Finance,Analyst,12-11-2019,163652,Mumbai,EMP-0004
+EMP-0011,Chen Shah,Marketing,Senior Engineer,12-07-2019,120204,Berlin,EMP-0008
+EMP-0012,Anna Diaz,Sales,Coordinator,25-06-2019,93089,São Paulo,EMP-0003
+EMP-0013,Mia Bennett,Engineering,Analyst,30-10-2021,171302,Berlin,EMP-0005
+EMP-0014,Aisha Tanaka,Support,Manager,25-12-2022,104204,Mumbai,EMP-0008
+EMP-0015,Elena Wei,Support,Lead,18-03-2023,79926,Shanghai,EMP-0006
+EMP-0016,Noah Bianchi,Engineering,Senior Engineer,30-01-2020,148394,London,EMP-0008
+EMP-0017,Mia Khan,Engineering,Specialist,24-09-2022,117994,Tokyo,EMP-0005
+EMP-0018,David Haddad,Support,Analyst,10-12-2020,157763,Shanghai,EMP-0004
+EMP-0019,Aisha Herrera,Finance,Senior Engineer,29-03-2025,78368,Shanghai,EMP-0002
+EMP-0020,Aisha Bennett,HR,Lead,12-01-2023,98170,São Paulo,EMP-0005
+EMP-0021,Sam Cohen,Marketing,Senior Engineer,05-06-2020,59802,Tokyo,EMP-0003
+EMP-0022,Omar Diaz,Finance,Coordinator,15-12-2019,157938,Madrid,EMP-0004
+EMP-0023,Mia Al-Sayed,Support,Senior Engineer,15-06-2022,96455,Austin,EMP-0003
+EMP-0024,Paul Al-Sayed,HR,Director,13-09-2024,77423,Austin,EMP-0001

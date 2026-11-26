@@ -1,0 +1,25 @@
+employee_id,name,department,title,hire_date,salary,location,manager_id
+1,Fatima Cohen,Operations,Manager,02-02-2019,155790,Madrid,3
+2,Chen Murphy,Support,Manager,23-05-2020,182480,Madrid,3
+3,Chen Tanaka,Sales,Lead,13-05-2019,154851,Madrid,3
+4,Chen Nguyen,Support,Coordinator,22-05-2023,80307,Mumbai,3
+5,Sam Tanaka,Finance,Coordinator,18-02-2023,90426,Toronto,3
+6,James Tanaka,Marketing,Analyst,29-03-2021,130203,Austin,3
+7,Chen Shah,Marketing,Coordinator,26-08-2022,159143,Mumbai,3
+8,Priya Diaz,Marketing,Lead,01-12-2020,111872,Austin,3
+9,Sofia Khan,Engineering,Director,14-09-2024,110078,Berlin,3
+10,Luca Shah,Finance,Analyst,12-11-2019,163652,Mumbai,4
+11,Chen Shah,Marketing,Senior Engineer,12-07-2019,120204,Berlin,8
+12,Anna Diaz,Sales,Coordinator,25-06-2019,93089,São Paulo,3
+13,Mia Bennett,Engineering,Analyst,30-10-2021,171302,Berlin,5
+14,Aisha Tanaka,Support,Manager,25-12-2022,104204,Mumbai,8
+15,Elena Wei,Support,Lead,18-03-2023,79926,Shanghai,6
+16,Noah Bianchi,Engineering,Senior Engineer,30-01-2020,148394,London,8
+17,Mia Khan,Engineering,Specialist,24-09-2022,117994,Tokyo,5
+18,David Haddad,Support,Analyst,10-12-2020,157763,Shanghai,4
+19,Aisha Herrera,Finance,Senior Engineer,29-03-2025,78368,Shanghai,2
+20,Aisha Bennett,HR,Lead,12-01-2023,98170,São Paulo,5
+21,Sam Cohen,Marketing,Senior Engineer,05-06-2020,59802,Tokyo,3
+22,Omar Diaz,Finance,Coordinator,15-12-2019,157938,Madrid,4
+23,Mia Al-Sayed,Support,Senior Engineer,15-06-2022,96455,Austin,3
+24,Paul Al-Sayed,HR,Director,13-09-2024,77423,Austin,1
