@@ -20,8 +20,19 @@ class World:
 
 if __name__ == "__main__":
     num = int(input("Enter your selection::: "))
-    input_length = int(input("Enter a value for length:::: "))
-    input_width = int(input("Enter a value for width:::: "))
+    if num == 1:
+        input_length = int(input("Enter a value for length:::: "))
+        input_width = input_length
+    elif num == 2:
+        input_length = int(input("Enter a value for length:::: "))
+        input_width = int(input("Enter a value for width:::: "))
+    elif num == 3:
+            input_length = int(input("Enter a value for length:::: "))
+            input_width = int(input("Enter a value for width:::: "))
+    elif num == 4:
+            input_length = int(input("Enter a value for length:::: "))
+            input_width = int(input("Enter a value for width:::: "))
+                
     
     obj1 = World(num, input_length, input_width)
     obj = MatchCase(obj1)
