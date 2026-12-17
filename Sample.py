@@ -82,50 +82,6 @@ def create_table() -> None:
         else:
             raise
 
-def _is_missing(value: Any) -> bool:
-    
-    if value is None:
-        return True
-    try:
-        return bool(pd.isna(value))
-    except (TypeError, ValueError):
-        return False
-
-def _clean_text(value: Any) -> str | None:
-    if _is_missing(value):
-        return None
-    result = str(value).strip()
-    return result or None
-
-def _clean_integer(value: Any) -> int | None:
-    if _is_missing(value):
-        return None
-    number = Decimal(str(value))
-    if number != number.to_integral_value():
-        raise ValueError(f"Expected an integer value, got {value!r}")
-    return int(number)
-
-def _clean_decimal(value: Any) -> Decimal | None:
-    if _is_missing(value):
-        return None
-    try:
-        return Decimal(str(value))
-    except InvalidOperation as exc:
-        raise ValueError(f"Invalid numeric value: {value!r}") from exc
-
-def _clean_date(value: Any) -> datetime | None:
-    if _is_missing(value):
-        return None
-    parsed = pd.to_datetime(value, errors="raise")
-    if isinstance(parsed, pd.Timestamp):
-        return parsed.to_pydatetime()
-    if isinstance(parsed, datetime):
-        return parsed
-    if isinstance(parsed, date):
-        return datetime.combine(parsed, time.min)
-    raise ValueError(f"Invalid hire_date value: {value!r}")
-
-
 def load_csv_to_oracle(file_path: Path = CSV_FILE) -> int:
     """Insert new employees and update existing IDs from the CSV file."""
     if not file_path.exists():
@@ -152,9 +108,9 @@ def load_csv_to_oracle(file_path: Path = CSV_FILE) -> int:
 
     records: list[dict[str, Any]] = []
     for row_number, row in df.iterrows():
-        name = _clean_text(row["name"])
-        department = _clean_text(row["department"])
-        employee_id = _clean_integer(row["employee_id"])
+        name = row["name"]
+        department = row["department"]
+        employee_id = row["employee_id"]
 
         if employee_id is None:
             raise ValueError(f"Missing employee_id in CSV row {row_number + 2}")
@@ -170,11 +126,11 @@ def load_csv_to_oracle(file_path: Path = CSV_FILE) -> int:
                 "employee_id": employee_id,
                 "name": name,
                 "department": department,
-                "title": _clean_text(row["title"]),
-                "hire_date": _clean_date(row["hire_date"]),
-                "salary": _clean_decimal(row["salary"]),
-                "location": _clean_text(row["location"]),
-                "manager_id": _clean_integer(row["manager_id"]),
+                "title": row["title"],
+                "hire_date": row["hire_date"],
+                "salary": row["salary"],
+                "location": row["location"],
+                "manager_id": row["manager_id"],
             }
         )
 
